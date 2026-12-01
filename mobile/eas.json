@@ -1,6 +1,7 @@
 {
   "cli": {
-    "version": ">= 16.0.0"
+    "version": ">= 16.0.0",
+    "appVersionSource": "local"
   },
   "build": {
     "development": {
@@ -21,9 +22,33 @@
       "ios": {
         "simulator": false
       }
+    },
+    "android-preview": {
+      "distribution": "internal",
+      "environment": "preview",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "android-production": {
+      "autoIncrement": true,
+      "environment": "production",
+      "android": {
+        "buildType": "app-bundle"
+      }
+    },
+    "android-play-test": {
+      "extends": "android-production",
+      "autoIncrement": false,
+      "environment": "preview"
     }
   },
   "submit": {
-    "production": {}
+    "production": {},
+    "android-production": {
+      "android": {
+        "track": "internal"
+      }
+    }
   }
 }
