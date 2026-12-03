@@ -44,7 +44,117 @@ const rows=[
  ['nohazard','Op een overzichtelijke weg rijd je ruim binnen de geldende limiet. Je hebt vrije stopafstand en ziet nergens een risico of conflict. Wat doe je nu?',N,'Vrije stopafstand','Doorrijden terwijl je blijft kijken past bij deze rustige, volledig omschreven situatie.','h19',{place:'vrije weg',object:'geen',road:'Woonwijk'}],
  ['overpass','Een voetganger steekt via een voetgangersbrug boven de weg over. Jouw rijbaan is overzichtelijk en vrij. Wat doe je nu?',N,'Voetganger gebruikt een brug','De voetganger kruist jouw rijbaan niet. Blijf kijken en rijd door.','h5',{place:'gescheiden',object:'voetganger',road:'Autoweg'}]
 ];
-export const HAZARD_QUESTIONS=Object.fromEntries(rows.map(([id,context,action,signal,explanation,source,scene])=>[id,{id,context,action,signal,explanation,sourceIds:[source],scene}]));
+const signalAlternatives = {
+  "ball": [
+    "Een bal ligt stil achter een hek",
+    "Een kind staat al op de oversteekplaats"
+  ],
+  "childsteps": [
+    "Het kind speelt achter een hek",
+    "Het kind staat op een voetgangersbrug"
+  ],
+  "school": [
+    "Een kind steekt vlak voor je over",
+    "De kinderen spelen achter een gesloten hek"
+  ],
+  "carbrakes": [
+    "Een geparkeerde auto opent zijn portier",
+    "Een auto remt op de andere rijbaan"
+  ],
+  "rainstarts": [
+    "Het zicht verbetert",
+    "Mistbanken hangen boven de weg"
+  ],
+  "emptyzebra": [
+    "Iemand stapt de zebra op",
+    "Een bus blokkeert het zicht op de zebra"
+  ],
+  "parkeddoor": [
+    "Het portier staat al open",
+    "De auto rijdt weg uit het vak"
+  ],
+  "busstop": [
+    "Een reiziger staat al op jouw rijstrook",
+    "Een bus blokkeert de hele rijbaan"
+  ],
+  "works": [
+    "De weg is volledig afgesloten",
+    "De versmalling ligt al achter je"
+  ],
+  "oncoming": [
+    "De tegenligger blijft op zijn eigen strook",
+    "De tegenligger staat geparkeerd"
+  ],
+  "greenfree": [
+    "De kruising is geblokkeerd",
+    "Het licht springt op geel"
+  ],
+  "barrier": [
+    "De bomen gaan open",
+    "De rode lichten zijn uit"
+  ],
+  "cyclistweaves": [
+    "De fietser valt op jouw rijbaan",
+    "De fietser rijdt achter een hek"
+  ],
+  "nohazard": [
+    "Je kunt de weg niet overzien",
+    "Een voorwerp blokkeert je stopruimte"
+  ],
+  "bikebehindrail": [
+    "Er is een opening in het hek",
+    "De fietser draait jouw rijstrook op"
+  ],
+  "junctionview": [
+    "De hele kruising is te overzien",
+    "Een fietser ligt vlak voor je"
+  ],
+  "trafficlightsfar": [
+    "Het licht blijft groen",
+    "Het licht is gedoofd"
+  ],
+  "dogcross": [
+    "Een hond staat in de berm",
+    "Een hond loopt achter een hek"
+  ],
+  "parkedopposite": [
+    "Een auto rijdt uit een parkeervak",
+    "Een open portier blokkeert jouw rijbaan"
+  ],
+  "openroad": [
+    "Een bocht beperkt het zicht",
+    "Een obstakel blokkeert de rijbaan"
+  ],
+  "pedwaits": [
+    "De zebra is verlaten",
+    "De voetganger is al veilig aan de overkant"
+  ],
+  "bikecuts": [
+    "De fietser blijft op zijn eigen pad",
+    "De fietser staat stil naast de weg"
+  ],
+  "separated": [
+    "Een tegenligger steekt de middenlijn over",
+    "Er is een opening in de middenafscheiding"
+  ],
+  "fogfar": [
+    "De mist ligt al achter je",
+    "De rijbaan is geblokkeerd"
+  ],
+  "zebrawalk": [
+    "De voetganger loopt van de zebra weg",
+    "De zebra is leeg"
+  ],
+  "debris": [
+    "Het voorwerp ligt in de berm",
+    "Er is ruim plek naast het voorwerp"
+  ],
+  "standingtraffic": [
+    "De file rijdt weg",
+    "De file staat op de andere rijbaan"
+  ]
+};
+export const HAZARD_QUESTIONS=Object.fromEntries(rows.map(([id,context,action,signal,explanation,source,scene])=>[id,{id,context,action,signal,explanation,sourceIds:[source],scene,alternatives:signalAlternatives[id]}]));
 export const HAZARD_CHAPTERS=[{name:'Zie het directe gevaar',description:'Reageer op wat nu voor je gebeurt.',color:'blue'},{name:'Kijk vooruit',description:'Herken risico’s vóór het misgaat.',color:'mint'},{name:'Houd overzicht',description:'Kies bewust wanneer je kunt doorrijden.',color:'violet'},{name:'Gevaarmeester',description:'Alle situaties komen samen.',color:'gold'}];
 const groups=[
  ['Het signaal','reaction','ball school openroad childsteps separated'],

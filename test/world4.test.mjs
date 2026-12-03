@@ -5,7 +5,7 @@ globalThis.MURSAL_CONTENT=data;
 const engine=await import('../game/engine.js');
 function win(id,save){const run=engine.createRun(id,save);for(let i=0;i<run.questions.length;i++){engine.answerRun(run,save,run.questions[run.index].answer);if(i<run.questions.length-1)engine.nextQuestion(run,save);}return engine.finishRun(run,save);}
 test('Wereld 4 has 20 sourced levels, distinct choices and appropriate reactions',()=>{
- assert.equal(data.LEVELS.length,80);
+ assert.equal(data.LEVELS.length,100);
  assert.equal(Object.keys(data.HAZARD_QUESTIONS).length,34);
  const levels=data.LEVELS.filter(l=>l.worldId==='hazards');
  assert.deepEqual(levels.map(l=>l.id),Array.from({length:20},(_,i)=>i+61));
